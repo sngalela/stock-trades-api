@@ -7,11 +7,11 @@ import org.junit.runners.Suite;
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
         TradeServiceTest.class,
-        TradesControllerTest.class,
-        StocksControllerTest.class,
-        ResourcesControllerTest.class,
         NoResourcesStocksControllerTest.class,
-        NoResourcesTradesControllerTest.class
+        NoResourcesTradesControllerTest.class,
+        ResourcesControllerTest.class,
+        TradesControllerTest.class,
+        StocksControllerTest.class
 })
 public class TestSuite {
 }

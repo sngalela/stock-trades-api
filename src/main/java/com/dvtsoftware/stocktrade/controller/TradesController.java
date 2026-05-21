@@ -2,6 +2,7 @@ package com.dvtsoftware.stocktrade.controller;
 
 import com.dvtsoftware.stocktrade.dto.TradeDTO;
 import com.dvtsoftware.stocktrade.service.TradeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,7 @@ public class TradesController {
     private final TradeService tradeService;
 
     @PostMapping
-    public ResponseEntity<TradeDTO> createTrade(@RequestBody TradeDTO tradeDTO) {
+    public ResponseEntity<TradeDTO> createTrade(@Valid @RequestBody TradeDTO tradeDTO) {
         TradeDTO savedTrade = tradeService.saveTrade(tradeDTO);
         return new ResponseEntity<>(savedTrade, HttpStatus.CREATED);
     }

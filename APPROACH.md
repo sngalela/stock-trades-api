@@ -18,9 +18,13 @@ The application follows a standard layered architecture enhanced with best pract
 - **No Trades in Range**: For the `GET /stocks/{stockSymbol}/price` endpoint, the service first verifies symbol existence. If the symbol exists but no trades are found in the range, it returns a 200 OK with a descriptive message, fulfilling the contract's specific requirement for empty periods.
 
 ## Testing Strategy
-- **Provided Suite**: Successfully passed all 19 verification tests in `TestSuite.java`.
+- **Provided Suite**: Successfully passed all 23 verification tests in `TestSuite.java`.
+- **Validation Strategy**: Multi-layered validation using Jakarta Bean Validation at both the API boundary (DTOs) and Entity level. A global exception handler ensures that validation failures are consistently reported as 400 Bad Request to maintain contract compliance.
 - **Custom Unit Tests**: `TradeServiceTest` covers:
     - Normal case for price stats retrieval (returning DTOs).
     - Handling of empty result sets within a date range.
     - Proper exception throwing when a stock symbol is missing.
     - Verification of stock existence logic.
+
+## Operational Readiness
+- **Health Checks**: Integrated Spring Boot Actuator to provide `/actuator/health`, `/actuator/health/liveness`, and `/actuator/health/readiness` endpoints. This enables automated health monitoring and lifecycle management by orchestration tools.

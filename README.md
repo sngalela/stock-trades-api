@@ -35,6 +35,11 @@ mvn clean test
 ```
 The verification suite is configured via `src/test/resources/application.properties`.
 
+### Health and Monitoring
+The application includes health check endpoints:
+- **Liveness**: `GET http://localhost:8000/actuator/health/liveness`
+- **Readiness**: `GET http://localhost:8000/actuator/health/readiness`
+
 ## Implementation Approach
 A detailed explanation of the design decisions and technical choices made during development can be found in the [APPROACH.md](APPROACH.md) file.
 
