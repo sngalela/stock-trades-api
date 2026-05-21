@@ -26,7 +26,7 @@ public class Trade {
     @Pattern(regexp = "buy|sell", message = "Type must be either 'buy' or 'sell'")
     private String type;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "user_id", nullable = false)
     @NotNull(message = "User is required")
     private User user;

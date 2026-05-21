@@ -29,7 +29,7 @@ The API is mounted at the root (`/`).
 Example: `GET http://localhost:8000/trades`
 
 ## Tests
-To run all tests (including the verification suite):
+To run all tests (including verification and service suites):
 ```bash
 mvn clean test
 ```

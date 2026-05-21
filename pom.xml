@@ -152,7 +152,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
-                    <test>com.dvtsoftware.stocktrade.controller.TestSuite</test>
+                    <test>com.dvtsoftware.stocktrade.controller.TestSuite,com.dvtsoftware.stocktrade.service.ServiceTestSuite</test>
                 </configuration>
             </plugin>
         </plugins>

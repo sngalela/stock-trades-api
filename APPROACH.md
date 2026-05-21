@@ -18,8 +18,13 @@ The application follows a standard layered architecture enhanced with best pract
 - **No Trades in Range**: For the `GET /stocks/{stockSymbol}/price` endpoint, the service first verifies symbol existence. If the symbol exists but no trades are found in the range, it returns a 200 OK with a descriptive message, fulfilling the contract's specific requirement for empty periods.
 
 ## Testing Strategy
-- **Provided Suite**: Successfully passed all 23 verification tests in `TestSuite.java`.
-- **Validation Strategy**: Multi-layered validation using Jakarta Bean Validation at both the API boundary (DTOs) and Entity level. A global exception handler ensures that validation failures are consistently reported as 400 Bad Request to maintain contract compliance.
+- **Unified Test Execution**: Configured `maven-surefire-plugin` in `pom.xml` to execute both the verification and service test suites during the standard `mvn test` lifecycle.
+- **Controller Test Suite**: Configured the main `com.dvtsoftware.stocktrade.controller.TestSuite` to run verification tests in the specific order required by the assessment.
+- **Service Test Suite**: Created a separate `com.dvtsoftware.stocktrade.service.ServiceTestSuite` to isolate business logic tests.
+- **Database Isolation**: Implemented a custom `DatabaseCleanupListener` (registered via `spring.factories`) to manage database state between test classes. This ensures that:
+    - Each test class starts with a clean database.
+    - `StocksControllerTest` correctly maintains the state seeded by `TradesControllerTest` (the listener skips cleanup for this specific class).
+    - Database constraints (cascades) were adjusted to allow safe truncation without affecting relational integrity.
 - **Custom Unit Tests**: `TradeServiceTest` covers:
     - Normal case for price stats retrieval (returning DTOs).
     - Handling of empty result sets within a date range.
